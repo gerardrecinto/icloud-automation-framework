@@ -102,6 +102,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .fl:last-child{border:0}
 .fl code{font-size:12px;background:var(--panel2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
 </style>
+<style id="polish">/* polish:start */
+.pl-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pl-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;will-change:transform}
+.pl-bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#10b981;animation:pl-a 26s ease-in-out infinite alternate}
+.pl-bg i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:#06b6d4;animation:pl-b 32s ease-in-out infinite alternate}
+.pl-bg i:nth-child(3){width:36vmax;height:36vmax;left:22vw;bottom:-18vmax;background:#8b5cf6;animation:pl-c 38s ease-in-out infinite alternate}
+.pl-bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(127,127,127,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(127,127,127,.08) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+@keyframes pl-a{to{transform:translate(9vmax,7vmax) scale(1.15)}}
+@keyframes pl-b{to{transform:translate(-8vmax,10vmax) scale(.9)}}
+@keyframes pl-c{to{transform:translate(-10vmax,-6vmax) scale(1.1)}}
+.pl-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#10b981,#06b6d4,#8b5cf6);z-index:99;pointer-events:none}
+html.pl .pl-hide{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.pl .pl-hide.pl-in{opacity:1;transform:none}
+html.pl h1{background:linear-gradient(100deg,#10b981,#06b6d4 45%,#8b5cf6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:pl-sheen 9s ease-in-out infinite alternate}
+@keyframes pl-sheen{to{background-position:100% 0}}
+html.pl .pl-lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+html.pl .pl-lift:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(6,182,212,.18);border-color:#06b6d4}
+html.pl pre{position:relative}
+.pl-copy{position:absolute;top:8px;right:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.15);color:inherit;cursor:pointer;opacity:0;transition:opacity .2s}
+pre:hover .pl-copy,.pl-copy:focus{opacity:1}
+@media (hover:none){.pl-copy{opacity:1}}
+html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media (prefers-reduced-motion:reduce){.pl-bg i,html.pl h1{animation:none}html.pl .pl-hide{opacity:1;transform:none;transition:none}.pl-bar{display:none}}
+/* polish:end */
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -249,6 +274,21 @@ def rules():
   })();
 })();
 
+</script>
+<script id="polish">/* polish:start */
+(function(){try{
+var d=document,h=d.documentElement;h.classList.add("pl");
+var bg=d.createElement("div");bg.className="pl-bg";bg.setAttribute("aria-hidden","true");bg.innerHTML="<i></i><i></i><i></i>";d.body.insertBefore(bg,d.body.firstChild);
+var bar=d.createElement("div");bar.className="pl-bar";bar.setAttribute("aria-hidden","true");d.body.appendChild(bar);
+var tick=false;function sp(){var m=h.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";tick=false}
+addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sp)}},{passive:true});sp();
+var sel="main h2,main h3,main p,main ul,main ol,main table,main pre,main details,section h2,section h3,section p,section ul,section pre,section table,.card,.step,.panel,.box,article,.tw,.stats>div";
+var els=[].slice.call(d.querySelectorAll(sel)).filter(function(e,i,a){return a.indexOf(e)===i&&!e.closest(".rv,.reveal,.pl-hide")&&!e.closest("nav,header,footer")});
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("pl-in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
+els.forEach(function(e,i){e.classList.add("pl-hide");e.style.setProperty("--d",(i%4)*.06+"s");if(/card|step|panel|box/.test(e.className))e.classList.add("pl-lift");io?io.observe(e):e.classList.add("pl-in")});
+d.querySelectorAll("pre").forEach(function(p){if(p.querySelector(".pl-copy"))return;var b=d.createElement("button");b.type="button";b.className="pl-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=p.innerText.replace(/Copy$/,"").trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)});p.appendChild(b)});
+}catch(e){}})();
+/* polish:end */
 </script>
 </body>
 </html>
