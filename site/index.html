@@ -165,13 +165,6 @@ python3 scripts/triage.py categorize "HTTP 503"</pre>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="limits"><strong>What this does not do</strong><ul>
-    <li>The triage rules are regular expressions. A message none of them match comes back as unknown.</li>
-    <li>The log parser expects real XCTest "Test Case ... started/failed" lines. Other formats parse to zero failures.</li>
-    <li>It does not read .xcresult bundles in the browser. That path calls <code>xcrun xcresulttool</code> on a Mac.</li>
-  </ul></div>
-</div></section>
 
 
 <footer><div class="wrap">
