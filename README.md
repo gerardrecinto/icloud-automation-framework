@@ -1,5 +1,7 @@
 # icloud-automation-framework
 
+**Live site:** [https://gerardrecinto.github.io/icloud-automation-framework/](https://gerardrecinto.github.io/icloud-automation-framework/)
+
 ![iCloud Automation Framework logo](docs/assets/logo.svg)
 
 XCTest-based automation framework for iCloud-style services across iOS, macOS,
