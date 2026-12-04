@@ -53,9 +53,10 @@ python3 scripts/triage.py log build/xcodebuild.log
 # Categorize a single failure message
 python3 scripts/triage.py categorize "XCTAssertEqual failed: expected 200 got 404"
 
-# Run the Python tooling's own test suite
-pip install pytest
-python3 -m pytest scripts/tests/ -v
+# Run the Python tooling's own test suite in an isolated environment
+python3 -m venv .venv
+.venv/bin/python -m pip install pytest
+.venv/bin/python -m pytest scripts/tests/ -v
 
 # Check test coverage gaps
 python3 scripts/coverage_gap.py \
